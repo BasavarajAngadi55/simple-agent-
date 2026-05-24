@@ -8,12 +8,16 @@ import urllib.request
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
 MODEL = "gemma2:2b"
+VERSION = "1.1.0"
 
 
 def ask(question: str) -> str:
     payload = {
         "model": MODEL,
-        "messages": [{"role": "user", "content": question}],
+        "messages": [
+            {"role": "system", "content": "You are a helpful, brief assistant."},
+            {"role": "user", "content": question},
+        ],
         "stream": False,
     }
     req = urllib.request.Request(
@@ -28,7 +32,7 @@ def ask(question: str) -> str:
 
 
 def main() -> None:
-    print(f"Simple Gemma agent (model: {MODEL})")
+    print(f"Simple Gemma agent v{VERSION} (model: {MODEL})")
     print("Type 'quit' to exit.\n")
 
     while True:
