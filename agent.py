@@ -8,7 +8,7 @@ import urllib.request
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
 MODEL = "gemma2:2b"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 
 def ask(question: str) -> str:
@@ -47,6 +47,9 @@ def main() -> None:
         if question.lower() in {"quit", "exit", "q"}:
             print("Bye!")
             break
+        if question.lower() == "help":
+            print("Commands: help, quit. Ask anything else!\n")
+            continue
 
         try:
             answer = ask(question)
